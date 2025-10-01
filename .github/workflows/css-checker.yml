@@ -1,0 +1,19 @@
+name: CSS Style Checker
+
+on: push
+
+jobs:
+  check-css:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      
+      - name: Install dependencies
+        run: |
+          npm install puppeteer
+          npm install chromium
+      
+      - name: Run CSS tests
+        run: |
+          node check-css.js
